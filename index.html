@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>j</title>
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="text-zinc-400 antialiased selection:bg-zinc-800 selection:text-zinc-100 min-h-screen flex flex-col justify-between">
+
+    <div class="max-w-4xl mx-auto w-full px-6 py-16">
+        <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 mb-12 pb-8 border-b border-zinc-900/80">
+            <div class="flex items-center gap-3">
+                <img src="https://github.com/j-6.png" alt="j-6" class="w-8 h-8 rounded-full glow-border object-cover bg-zinc-900">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <h1 class="text-zinc-100 text-sm font-bold tracking-tight">j</h1>
+                    </div>
+                </div>
+            </div>
+            <nav class="flex items-center gap-3 text-xs text-zinc-500 bg-zinc-900/50 px-3 py-1.5 rounded-md glow-border">
+                <a href="https://github.com/jl6" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-200 transition-colors">github</a>
+            </nav>
+        </header>
+
+        <main class="space-y-12">
+            <section class="space-y-6">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-[11px] font-bold uppercase tracking-widest text-zinc-600">Active Projects</h2>
+                    <span class="text-[10px] text-zinc-600">showing 01</span>
+                </div>
+                
+                <div class="grid gap-6">
+                    <article class="bg-zinc-900/20 glow-border p-6 rounded-lg space-y-6">
+                        <!-- Bot Details Header -->
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-zinc-900/80 pb-5">
+                            <div>
+                                <div class="flex items-center gap-3 mb-1">
+                                    <h3 class="text-base font-bold text-zinc-100">Mepps#0027 Bot</h3>
+                                    <span class="text-[10px] bg-emerald-950/40 text-emerald-400 border border-emerald-900/50 px-2 py-0.5 rounded glow-border">stable</span>
+                                </div>
+                                <p class="text-xs text-zinc-500">Multipurpose Discord Bot with /slash command based made in memory of the old DCUO community manager</p>
+                            </div>
+                            <div class="flex items-center gap-2 text-[10px]">
+                                <span class="bg-zinc-900 text-zinc-400 border border-zinc-800 px-2.5 py-1 rounded font-mono">/slash command based</span>
+                            </div>
+                        </div>
+
+                        <!-- Command Engine & Documentation -->
+                        <div class="pt-2 space-y-4">
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                                <div>
+                                    <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-300">Command Reference Manual</h4>
+                                    <p class="text-[11px] text-zinc-600">Filter by system module or query command syntax directly.</p>
+                                </div>
+                                <div class="w-full sm:w-auto flex items-center gap-2">
+                                    <input type="text" id="cmdSearch" placeholder="Search commands..." class="w-full sm:w-48 bg-zinc-950 border border-zinc-800 text-xs text-zinc-200 px-3 py-1.5 rounded focus:outline-none focus:border-zinc-600 placeholder:text-zinc-700">
+                                </div>
+                            </div>
+
+                            <!-- Category Filter Chips -->
+                            <div class="flex flex-wrap gap-1.5 text-[11px]" id="categoryFilters">
+                                <button onclick="filterCategory('all')" class="cat-btn bg-zinc-100 text-zinc-900 px-2.5 py-1 rounded font-medium transition-colors" data-cat="all">All (<span id="count-all">0</span>)</button>
+                                <button onclick="filterCategory('bot')" class="cat-btn bg-zinc-900 text-zinc-400 hover:text-zinc-200 border border-zinc-800 px-2.5 py-1 rounded transition-colors" data-cat="bot">Bot (<span id="count-bot">0</span>)</button>
+                                <button onclick="filterCategory('dev')" class="cat-btn bg-zinc-900 text-zinc-400 hover:text-zinc-200 border border-zinc-800 px-2.5 py-1 rounded transition-colors" data-cat="dev">Dev (<span id="count-dev">0</span>)</button>
+                                <button onclick="filterCategory('lookups')" class="cat-btn bg-zinc-900 text-zinc-400 hover:text-zinc-200 border border-zinc-800 px-2.5 py-1 rounded transition-colors" data-cat="lookups">Lookups (<span id="count-lookups">0</span>)</button>
+                                <button onclick="filterCategory('dcuo')" class="cat-btn bg-zinc-900 text-zinc-400 hover:text-zinc-200 border border-zinc-800 px-2.5 py-1 rounded transition-colors" data-cat="dcuo">Server: DCUO (<span id="count-dcuo">0</span>)</button>
+                                <button onclick="filterCategory('server')" class="cat-btn bg-zinc-900 text-zinc-400 hover:text-zinc-200 border border-zinc-800 px-2.5 py-1 rounded transition-colors" data-cat="server">Server (<span id="count-server">0</span>)</button>
+                                <button onclick="filterCategory('setups')" class="cat-btn bg-zinc-900 text-zinc-400 hover:text-zinc-200 border border-zinc-800 px-2.5 py-1 rounded transition-colors" data-cat="setups">Setups (<span id="count-setups">0</span>)</button>
+                                <button onclick="filterCategory('tools')" class="cat-btn bg-zinc-900 text-zinc-400 hover:text-zinc-200 border border-zinc-800 px-2.5 py-1 rounded transition-colors" data-cat="tools">Tools (<span id="count-tools">0</span>)</button>
+                            </div>
+
+                            <!-- Commands Table / List -->
+                            <div class="bg-zinc-950 rounded-lg border border-zinc-900 overflow-hidden">
+                                <div class="max-h-96 overflow-y-auto divide-y divide-zinc-900/60" id="commandList">
+                                    <!-- Commands populated dynamically via js/commands.js -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Footer Tags -->
+                        <div class="pt-2 flex flex-wrap items-center justify-between gap-3 text-[10px] text-zinc-600 border-t border-zinc-900/40">
+                            <div class="flex items-center gap-2">
+                                <span class="text-zinc-500">node.js</span>
+                                <span>•</span>
+                                <span class="text-zinc-500">discord.js</span>
+                                <span>•</span>
+                                <span class="text-zinc-500">sqlite3</span>
+                                <span>•</span>
+                                <span class="text-zinc-500">dcuo-census</span>
+                            </div>
+                            <span>Click any command string to copy to clipboard</span>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <footer class="mt-20 pt-8 border-t border-zinc-900/80 flex flex-col sm:flex-row justify-between items-center text-xs text-zinc-600 gap-4">
+            <p class="font-mono text-[11px]">Mepps#0027</p>
+        </footer>
+    </div>
+
+    <script src="js/commands.js"></script>
+</body>
+</html>
